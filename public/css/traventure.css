@@ -1,0 +1,70 @@
+/* ===== Warna brand Traventure ===== */
+:root {
+    --navy: #0B2545;
+    --biru: #13467A;
+    --oranye: #F7941D;
+    --kuning: #FDB515;
+}
+
+body { font-family: 'Poppins', system-ui, sans-serif; background: #f5f7fb; }
+
+.text-navy   { color: var(--navy) !important; }
+.text-orange { color: var(--oranye) !important; }
+.bg-navy     { background: var(--navy) !important; }
+
+.brand { font-weight: 700; letter-spacing: 1px; color: #fff; text-decoration: none; }
+
+/* Tombol */
+.btn-orange { background: var(--oranye); color: #fff; border: none; font-weight: 600; }
+.btn-orange:hover { background: #e07f0a; color: #fff; }
+.btn-navy { background: var(--biru); color: #fff; border: none; }
+.btn-navy:hover { background: var(--navy); color: #fff; }
+.link-orange { color: var(--oranye); text-decoration: none; }
+
+.form-control:focus, .form-check-input:focus {
+    border-color: var(--oranye);
+    box-shadow: 0 0 0 .2rem rgba(247, 148, 29, .25);
+}
+.form-check-input:checked { background-color: var(--oranye); border-color: var(--oranye); }
+
+/* Halaman login & daftar */
+.auth-bg { background: linear-gradient(135deg, var(--navy), var(--biru)); }
+.auth-card { width: 100%; max-width: 440px; border-radius: 1rem; }
+.auth-card.lebar { max-width: 640px; }
+.auth-logo { width: 100%; max-width: 220px; }
+
+/* Navbar publik & pelanggan */
+.navbar-traventure { background: var(--navy); }
+
+/* Sidebar admin */
+.sidebar {
+    --bs-offcanvas-bg: var(--navy);
+    --bs-offcanvas-width: 260px;
+    width: 260px;
+    min-height: 100vh;
+    background: var(--navy);
+}
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, .75);
+    border-radius: .5rem;
+    padding: .6rem .9rem;
+    margin-bottom: .25rem;
+}
+.sidebar .nav-link:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.sidebar .nav-link.active { background: var(--oranye); color: #fff; }
+.sidebar .nav-link.disabled { color: rgba(255, 255, 255, .35); }
+
+/* Kartu statistik */
+.stat-card { border: none; border-radius: 1rem; border-left: 5px solid var(--oranye); }
+.stat-icon {
+    width: 48px; height: 48px; border-radius: .75rem;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(247, 148, 29, .15); color: var(--oranye); font-size: 1.4rem;
+}
+
+/* Member */
+.badge-member { background: var(--kuning); color: var(--navy); }
+.progress-bar { background: var(--oranye); }
+
+/* Beranda */
+.hero { background: linear-gradient(135deg, var(--navy), var(--biru)); color: #fff; }
