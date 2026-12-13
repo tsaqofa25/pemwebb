@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Admin\KendaraanController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Pelanggan\DashboardController as PelangganDashboard;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +31,7 @@ Route::middleware('auth')->group(function () {
     // Area admin
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
+        Route::resource('kendaraan', KendaraanController::class)->except('show');
     });
 
     // Area pelanggan

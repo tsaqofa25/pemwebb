@@ -68,3 +68,12 @@ body { font-family: 'Poppins', system-ui, sans-serif; background: #f5f7fb; }
 
 /* Beranda */
 .hero { background: linear-gradient(135deg, var(--navy), var(--biru)); color: #fff; }
+
+/* Foto kendaraan (Tahap 3) */
+.foto-thumb { width: 80px; height: 54px; object-fit: cover; border-radius: .5rem; }
+.foto-kosong {
+    width: 80px; height: 54px; border-radius: .5rem; background: #e9eef5;
+    display: flex; align-items: center; justify-content: center; color: #8a9bb3; font-size: 1.4rem;
+}
+.foto-preview { max-width: 100%; max-height: 200px; object-fit: cover; border-radius: .75rem; }
+.table thead th { color: var(--navy); font-weight: 600; white-space: nowrap; }

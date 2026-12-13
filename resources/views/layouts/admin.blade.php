@@ -25,7 +25,10 @@
                 <i class="bi bi-speedometer2 me-2"></i> Dashboard
             </a>
             {{-- Menu berikut diaktifkan pada tahap selanjutnya --}}
-            <a href="#" class="nav-link disabled"><i class="bi bi-car-front me-2"></i> Kendaraan</a>
+            <a href="{{ route('admin.kendaraan.index') }}"
+               class="nav-link {{ request()->routeIs('admin.kendaraan.*') ? 'active' : '' }}">
+                <i class="bi bi-car-front me-2"></i> Kendaraan
+            </a>
             <a href="#" class="nav-link disabled"><i class="bi bi-people me-2"></i> Pelanggan</a>
             <a href="#" class="nav-link disabled"><i class="bi bi-calendar-event me-2"></i> Hari Libur</a>
             <a href="#" class="nav-link disabled"><i class="bi bi-receipt me-2"></i> Transaksi</a>
@@ -55,6 +58,12 @@
             @if (session('success'))
                 <div class="alert alert-success alert-dismissible fade show">
                     {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+            @if (session('error'))
+                <div class="alert alert-danger alert-dismissible fade show">
+                    {{ session('error') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             @endif
