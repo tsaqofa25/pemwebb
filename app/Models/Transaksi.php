@@ -37,4 +37,15 @@ class Transaksi extends Model
     {
         return $this->hasOne(Pengembalian::class);
     }
+
+    // Warna badge Bootstrap untuk tiap status
+    public function warnaStatus(): string
+    {
+        return [
+            'menunggu' => 'warning',
+            'disewa' => 'primary',
+            'selesai' => 'success',
+            'batal' => 'secondary',
+        ][$this->status] ?? 'secondary';
+    }
 }

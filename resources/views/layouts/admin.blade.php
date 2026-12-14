@@ -29,9 +29,18 @@
                class="nav-link {{ request()->routeIs('admin.kendaraan.*') ? 'active' : '' }}">
                 <i class="bi bi-car-front me-2"></i> Kendaraan
             </a>
-            <a href="#" class="nav-link disabled"><i class="bi bi-people me-2"></i> Pelanggan</a>
-            <a href="#" class="nav-link disabled"><i class="bi bi-calendar-event me-2"></i> Hari Libur</a>
-            <a href="#" class="nav-link disabled"><i class="bi bi-receipt me-2"></i> Transaksi</a>
+            <a href="{{ route('admin.pelanggan.index') }}"
+               class="nav-link {{ request()->routeIs('admin.pelanggan.*') ? 'active' : '' }}">
+                <i class="bi bi-people me-2"></i> Pelanggan
+            </a>
+            <a href="{{ route('admin.hari-libur.index') }}"
+               class="nav-link {{ request()->routeIs('admin.hari-libur.*') ? 'active' : '' }}">
+                <i class="bi bi-calendar-event me-2"></i> Hari Libur
+            </a>
+            <a href="{{ route('admin.transaksi.index') }}"
+               class="nav-link {{ request()->routeIs('admin.transaksi.*') ? 'active' : '' }}">
+                <i class="bi bi-receipt me-2"></i> Transaksi
+            </a>
             <a href="#" class="nav-link disabled"><i class="bi bi-arrow-return-left me-2"></i> Pengembalian</a>
         </nav>
 

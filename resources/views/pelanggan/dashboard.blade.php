@@ -7,7 +7,12 @@
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
-    <h3 class="fw-bold text-navy mb-4">Halo, {{ auth()->user()->name }}! 👋</h3>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h3 class="fw-bold text-navy mb-0">Halo, {{ auth()->user()->name }}! 👋</h3>
+        <a href="{{ route('pelanggan.sewa.create') }}" class="btn btn-orange px-4">
+            <i class="bi bi-plus-lg me-1"></i> Sewa Kendaraan
+        </a>
+    </div>
 
     @php
         $syarat = \App\Models\Pelanggan::SYARAT_MEMBER;
@@ -42,7 +47,10 @@
     {{-- Riwayat transaksi terakhir --}}
     <div class="card border-0 shadow-sm">
         <div class="card-body p-4">
-            <h5 class="fw-semibold mb-3">Riwayat Sewa Terakhir</h5>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-semibold mb-0">Riwayat Sewa Terakhir</h5>
+                <a href="{{ route('pelanggan.sewa.index') }}" class="link-orange small fw-semibold">Lihat semua</a>
+            </div>
             @if ($riwayat->isEmpty())
                 <p class="text-muted mb-0">Belum ada transaksi. Yuk, mulai petualangan pertamamu!</p>
             @else

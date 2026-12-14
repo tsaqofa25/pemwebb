@@ -1,9 +1,14 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Admin\HariLiburController;
 use App\Http\Controllers\Admin\KendaraanController;
+use App\Http\Controllers\Admin\PelangganController;
+use App\Http\Controllers\Admin\TransaksiController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HitungSewaController;
 use App\Http\Controllers\Pelanggan\DashboardController as PelangganDashboard;
+use App\Http\Controllers\Pelanggan\SewaController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman depan (versi lengkap dibuat di Tahap 8)
@@ -21,6 +26,9 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    // Estimasi biaya sewa (dipanggil JavaScript di form transaksi)
+    Route::get('/hitung-sewa', HitungSewaController::class)->name('hitung-sewa');
+
     // Pintu masuk dashboard: diarahkan otomatis sesuai role
     Route::get('/dashboard', function () {
         return auth()->user()->isAdmin()
@@ -32,10 +40,23 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
         Route::resource('kendaraan', KendaraanController::class)->except('show');
+        Route::resource('pelanggan', PelangganController::class)->except('show');
+        Route::resource('hari-libur', HariLiburController::class)
+            ->parameters(['hari-libur' => 'hariLibur'])
+            ->except(['create', 'show']);
+
+        Route::resource('transaksi', TransaksiController::class)->only(['index', 'create', 'store', 'show']);
+        Route::patch('transaksi/{transaksi}/mulai', [TransaksiController::class, 'mulai'])->name('transaksi.mulai');
+        Route::patch('transaksi/{transaksi}/batal', [TransaksiController::class, 'batal'])->name('transaksi.batal');
     });
 
     // Area pelanggan
     Route::middleware('role:pelanggan')->prefix('pelanggan')->name('pelanggan.')->group(function () {
         Route::get('/dashboard', [PelangganDashboard::class, 'index'])->name('dashboard');
+
+        Route::resource('sewa', SewaController::class)
+            ->parameters(['sewa' => 'transaksi'])
+            ->only(['index', 'create', 'store', 'show']);
+        Route::patch('sewa/{transaksi}/batal', [SewaController::class, 'batal'])->name('sewa.batal');
     });
 });

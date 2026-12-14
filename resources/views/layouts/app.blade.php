@@ -20,6 +20,10 @@
             <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                 <li class="nav-item"><a class="nav-link" href="{{ route('beranda') }}">Beranda</a></li>
                 @auth
+                    @if (auth()->user()->role === 'pelanggan')
+                        <li class="nav-item"><a class="nav-link" href="{{ route('pelanggan.sewa.create') }}">Sewa Kendaraan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('pelanggan.sewa.index') }}">Riwayat Sewa</a></li>
+                    @endif
                     <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a></li>
                     <li class="nav-item">
                         <form method="POST" action="{{ route('logout') }}">
