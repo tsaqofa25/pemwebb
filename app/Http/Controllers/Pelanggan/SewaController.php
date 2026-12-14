@@ -60,12 +60,32 @@ class SewaController extends Controller
                 'Silakan datang ke kantor Traventure untuk pengambilan kendaraan.');
     }
 
-    public function show(Request $request, Transaksi $transaksi)
+    public function show(Request $request, Transaksi $transaksi, TransaksiService $service)
     {
         $this->pastikanMilikSaya($request, $transaksi);
-        $transaksi->load(['pelanggan', 'kendaraan']);
+        $transaksi->load(['pelanggan', 'kendaraan', 'pengembalian']);
 
-        return view('pelanggan.sewa.show', compact('transaksi'));
+        $dendaBerjalan = $transaksi->status === 'disewa'
+            ? $service->hitungDenda($transaksi, now())
+            : null;
+
+        return view('pelanggan.sewa.show', compact('transaksi', 'dendaBerjalan'));
+    }
+
+    public function nota(Request $request, Transaksi $transaksi)
+    {
+        $this->pastikanMilikSaya($request, $transaksi);
+
+        if ($transaksi->status !== 'selesai') {
+            return back()->with('error', 'Nota hanya tersedia untuk transaksi yang sudah selesai.');
+        }
+
+        $transaksi->load(['pelanggan', 'kendaraan', 'pengembalian']);
+
+        return view('nota', [
+            'transaksi' => $transaksi,
+            'kembali' => route('pelanggan.sewa.show', $transaksi),
+        ]);
     }
 
     public function batal(Request $request, Transaksi $transaksi, TransaksiService $service)

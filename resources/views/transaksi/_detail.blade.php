@@ -1,4 +1,5 @@
-{{-- Detail transaksi bersama (admin & pelanggan). Tombol aksi diisi lewat @yield dari halaman pemanggil. --}}
+{{-- Detail transaksi bersama (admin & pelanggan). Tombol aksi diisi lewat @yield('aksi') dari halaman pemanggil. --}}
+@php $p = $transaksi->pengembalian; @endphp
 <div class="row g-4">
     <div class="col-lg-7">
         <div class="card border-0 shadow-sm h-100">
@@ -26,6 +27,18 @@
                         <td>{{ $transaksi->waktu_selesai->translatedFormat('l, d F Y H:i') }}</td></tr>
                     <tr><td class="text-muted">Lama Sewa</td>
                         <td>{{ $transaksi->jumlah_hari }} hari</td></tr>
+                    @if ($p)
+                        <tr><td class="text-muted">Dikembalikan</td>
+                            <td>{{ $p->waktu_kembali->translatedFormat('l, d F Y H:i') }}
+                                @if ($p->jam_terlambat > 0)
+                                    <span class="badge text-bg-danger ms-1">Terlambat {{ $p->jam_terlambat }} jam</span>
+                                @else
+                                    <span class="badge text-bg-success ms-1">Tepat waktu</span>
+                                @endif
+                            </td></tr>
+                        <tr><td class="text-muted">Kondisi Kendaraan</td>
+                            <td>{{ $p->catatan_kondisi ?: '-' }}</td></tr>
+                    @endif
                 </table>
             </div>
         </div>
@@ -44,9 +57,35 @@
                     </div>
                 @endif
                 <hr>
-                <div class="d-flex justify-content-between fw-bold fs-5 text-navy mb-4">
-                    <span>Total</span><span>Rp{{ number_format($transaksi->total, 0, ',', '.') }}</span>
-                </div>
+
+                @if ($p)
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Total Sewa</span><span>Rp{{ number_format($transaksi->total, 0, ',', '.') }}</span>
+                    </div>
+                    @if ($p->denda > 0)
+                        <div class="d-flex justify-content-between mb-2 text-danger">
+                            <span>Denda keterlambatan ({{ $p->jam_terlambat }} jam)</span>
+                            <span>Rp{{ number_format($p->denda, 0, ',', '.') }}</span>
+                        </div>
+                    @endif
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold fs-5 text-navy mb-4">
+                        <span>Total Bayar</span><span>Rp{{ number_format($transaksi->total + $p->denda, 0, ',', '.') }}</span>
+                    </div>
+                @else
+                    <div class="d-flex justify-content-between fw-bold fs-5 text-navy mb-3">
+                        <span>Total</span><span>Rp{{ number_format($transaksi->total, 0, ',', '.') }}</span>
+                    </div>
+
+                    @if (($dendaBerjalan['jam_terlambat'] ?? 0) > 0)
+                        <div class="alert alert-danger small">
+                            <i class="bi bi-exclamation-triangle me-1"></i>
+                            Terlambat <strong>{{ $dendaBerjalan['jam_terlambat'] }} jam</strong>.
+                            Denda berjalan saat ini:
+                            <strong>Rp{{ number_format($dendaBerjalan['denda'], 0, ',', '.') }}</strong>
+                        </div>
+                    @endif
+                @endif
 
                 @yield('aksi')
             </div>

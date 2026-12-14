@@ -16,7 +16,13 @@
             </form>
         </div>
     @elseif ($transaksi->status === 'disewa')
-        <button class="btn btn-secondary w-100" disabled>Proses Pengembalian (Tahap 6)</button>
+        <a href="{{ route('admin.pengembalian.create', $transaksi) }}" class="btn btn-orange w-100">
+            <i class="bi bi-arrow-return-left me-1"></i> Proses Pengembalian
+        </a>
+    @elseif ($transaksi->status === 'selesai')
+        <a href="{{ route('admin.transaksi.nota', $transaksi) }}" target="_blank" class="btn btn-navy w-100">
+            <i class="bi bi-printer me-1"></i> Lihat & Cetak Nota
+        </a>
     @endif
 @endsection
 

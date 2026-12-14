@@ -62,11 +62,30 @@ class TransaksiController extends Controller
             ->with('success', 'Transaksi ' . $transaksi->kode . ' berhasil dibuat.');
     }
 
-    public function show(Transaksi $transaksi)
+    public function show(Transaksi $transaksi, TransaksiService $service)
     {
-        $transaksi->load(['pelanggan', 'kendaraan']);
+        $transaksi->load(['pelanggan', 'kendaraan', 'pengembalian']);
 
-        return view('admin.transaksi.show', compact('transaksi'));
+        // Jika masih disewa dan sudah lewat batas, tampilkan denda yang sedang berjalan
+        $dendaBerjalan = $transaksi->status === 'disewa'
+            ? $service->hitungDenda($transaksi, now())
+            : null;
+
+        return view('admin.transaksi.show', compact('transaksi', 'dendaBerjalan'));
+    }
+
+    public function nota(Transaksi $transaksi)
+    {
+        if ($transaksi->status !== 'selesai') {
+            return back()->with('error', 'Nota hanya tersedia untuk transaksi yang sudah selesai.');
+        }
+
+        $transaksi->load(['pelanggan', 'kendaraan', 'pengembalian']);
+
+        return view('nota', [
+            'transaksi' => $transaksi,
+            'kembali' => route('admin.transaksi.show', $transaksi),
+        ]);
     }
 
     public function mulai(Transaksi $transaksi, TransaksiService $service)

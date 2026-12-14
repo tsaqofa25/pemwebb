@@ -8,6 +8,10 @@
             @csrf @method('PATCH')
             <button class="btn btn-outline-danger w-100">Batalkan Pesanan</button>
         </form>
+    @elseif ($transaksi->status === 'selesai')
+        <a href="{{ route('pelanggan.sewa.nota', $transaksi) }}" target="_blank" class="btn btn-orange w-100">
+            <i class="bi bi-printer me-1"></i> Lihat & Cetak Nota
+        </a>
     @endif
 @endsection
 

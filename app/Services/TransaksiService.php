@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\HariLibur;
 use App\Models\Kendaraan;
 use App\Models\Pelanggan;
+use App\Models\Pengembalian;
 use App\Models\Transaksi;
 use Carbon\Carbon;
 use DomainException;
@@ -17,6 +18,9 @@ use Illuminate\Validation\ValidationException;
  */
 class TransaksiService
 {
+    // Denda keterlambatan: 10% dari harga harian untuk setiap jam terlambat
+    public const PERSEN_DENDA = 10;
+
     /**
      * Hitung biaya sewa.
      * Tiap hari sewa dicek satu per satu: Sabtu, Minggu, atau tanggal di tabel hari_libur
@@ -156,5 +160,64 @@ class TransaksiService
         }
 
         $transaksi->update(['status' => 'batal']);
+    }
+
+    /**
+     * Hitung denda keterlambatan.
+     * Keterlambatan dibulatkan KE ATAS per jam (terlambat 1 jam 10 menit = 2 jam).
+     * Rumus: jam terlambat x 10% x harga harian.
+     */
+    public function hitungDenda(Transaksi $transaksi, Carbon $waktuKembali): array
+    {
+        $selisihMenit = ($waktuKembali->timestamp - $transaksi->waktu_selesai->timestamp) / 60;
+
+        if ($selisihMenit <= 0) {
+            return ['jam_terlambat' => 0, 'denda' => 0];
+        }
+
+        $jam = (int) ceil($selisihMenit / 60);
+        $dendaPerJam = $transaksi->kendaraan->harga_harian * self::PERSEN_DENDA / 100;
+
+        return [
+            'jam_terlambat' => $jam,
+            'denda' => (int) round($jam * $dendaPerJam),
+        ];
+    }
+
+    /**
+     * Proses pengembalian kendaraan:
+     * simpan data pengembalian + denda, transaksi jadi "selesai", kendaraan kembali "tersedia"
+     * (atau "servis" jika admin menandai kendaraan perlu perbaikan).
+     */
+    public function kembalikan(Transaksi $transaksi, Carbon $waktuKembali, ?string $catatan = null, bool $perluServis = false): Pengembalian
+    {
+        return DB::transaction(function () use ($transaksi, $waktuKembali, $catatan, $perluServis) {
+            $kendaraan = Kendaraan::whereKey($transaksi->kendaraan_id)->lockForUpdate()->firstOrFail();
+            $transaksi = Transaksi::with('kendaraan')->whereKey($transaksi->id)->lockForUpdate()->firstOrFail();
+
+            if ($transaksi->status !== 'disewa') {
+                throw new DomainException('Hanya transaksi berstatus "disewa" yang dapat diproses pengembaliannya.');
+            }
+            if ($waktuKembali->lt($transaksi->waktu_mulai)) {
+                throw ValidationException::withMessages([
+                    'waktu_kembali' => 'Waktu kembali tidak boleh sebelum waktu mulai sewa.',
+                ]);
+            }
+
+            $denda = $this->hitungDenda($transaksi, $waktuKembali);
+
+            $pengembalian = Pengembalian::create([
+                'transaksi_id' => $transaksi->id,
+                'waktu_kembali' => $waktuKembali,
+                'jam_terlambat' => $denda['jam_terlambat'],
+                'denda' => $denda['denda'],
+                'catatan_kondisi' => $catatan,
+            ]);
+
+            $transaksi->update(['status' => 'selesai']);
+            $kendaraan->update(['status' => $perluServis ? 'servis' : 'tersedia']);
+
+            return $pengembalian;
+        });
     }
 }

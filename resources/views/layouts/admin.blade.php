@@ -41,7 +41,10 @@
                class="nav-link {{ request()->routeIs('admin.transaksi.*') ? 'active' : '' }}">
                 <i class="bi bi-receipt me-2"></i> Transaksi
             </a>
-            <a href="#" class="nav-link disabled"><i class="bi bi-arrow-return-left me-2"></i> Pengembalian</a>
+            <a href="{{ route('admin.pengembalian.index') }}"
+               class="nav-link {{ request()->routeIs('admin.pengembalian.*') ? 'active' : '' }}">
+                <i class="bi bi-arrow-return-left me-2"></i> Pengembalian
+            </a>
         </nav>
 
         <form method="POST" action="{{ route('logout') }}" class="mt-4 px-2">
