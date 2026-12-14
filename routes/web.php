@@ -7,13 +7,14 @@ use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\Admin\PengembalianController;
 use App\Http\Controllers\Admin\TransaksiController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\HitungSewaController;
 use App\Http\Controllers\Pelanggan\DashboardController as PelangganDashboard;
 use App\Http\Controllers\Pelanggan\SewaController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman depan (versi lengkap dibuat di Tahap 8)
-Route::view('/', 'beranda')->name('beranda');
+// Halaman depan
+Route::get('/', [BerandaController::class, 'index'])->name('beranda');
 
 // Hanya untuk pengunjung yang BELUM login
 Route::middleware('guest')->group(function () {

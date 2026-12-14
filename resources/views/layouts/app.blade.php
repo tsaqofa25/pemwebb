@@ -10,7 +10,7 @@
     <link href="{{ asset('css/traventure.css') }}" rel="stylesheet">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark navbar-traventure py-3">
+<nav class="navbar navbar-expand-lg navbar-dark navbar-traventure py-3 sticky-top">
     <div class="container">
         <a class="navbar-brand brand fs-4" href="{{ route('beranda') }}">TR<span class="text-orange">A</span>VENTURE</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navUtama">
@@ -19,6 +19,7 @@
         <div class="collapse navbar-collapse" id="navUtama">
             <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                 <li class="nav-item"><a class="nav-link" href="{{ route('beranda') }}">Beranda</a></li>
+                @yield('nav_links')
                 @auth
                     @if (auth()->user()->role === 'pelanggan')
                         <li class="nav-item"><a class="nav-link" href="{{ route('pelanggan.sewa.create') }}">Sewa Kendaraan</a></li>
