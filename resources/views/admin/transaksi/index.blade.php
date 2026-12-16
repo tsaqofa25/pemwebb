@@ -29,11 +29,12 @@
         <div class="table-responsive">
             <table class="table align-middle">
                 <thead>
-                    <tr><th>Kode</th><th>Pelanggan</th><th>Kendaraan</th><th>Periode</th><th>Total</th><th>Status</th><th class="text-end">Aksi</th></tr>
+                    <tr><th>No</th><th>Kode</th><th>Pelanggan</th><th>Kendaraan</th><th>Periode</th><th>Total</th><th>Status</th><th class="text-end">Aksi</th></tr>
                 </thead>
                 <tbody>
                 @forelse ($transaksi as $t)
                     <tr>
+                        <td>{{ $transaksi->firstItem() + $loop->index }}</td>
                         <td class="fw-semibold text-nowrap">{{ $t->kode }}</td>
                         <td>{{ $t->pelanggan->nama }}</td>
                         <td>{{ $t->kendaraan->nama }}<div class="small text-muted">{{ $t->kendaraan->plat_nomor }}</div></td>
@@ -50,13 +51,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="text-center text-muted py-4">Belum ada transaksi.</td></tr>
+                    <tr><td colspan="8" class="text-center text-muted py-4">Belum ada transaksi.</td></tr>
                 @endforelse
                 </tbody>
             </table>
-        </div>
-
-        {{ $transaksi->links() }}
-    </div>
-</div>
-@endsection

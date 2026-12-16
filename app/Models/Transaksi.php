@@ -25,12 +25,12 @@ class Transaksi extends Model
 
     public function pelanggan(): BelongsTo
     {
-        return $this->belongsTo(Pelanggan::class);
+        return $this->belongsTo(Pelanggan::class)->withDefault();
     }
 
     public function kendaraan(): BelongsTo
     {
-        return $this->belongsTo(Kendaraan::class);
+        return $this->belongsTo(Kendaraan::class)->withDefault();
     }
 
     public function pengembalian(): HasOne
